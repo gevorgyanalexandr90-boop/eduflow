@@ -1,0 +1,19 @@
+{
+  "name": "eduflow-backend",
+  "version": "1.0.0",
+  "description": "EduFlow REST API — Express + SQLite (built-in node:sqlite)",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node --watch --no-warnings=ExperimentalWarning server.js",
+    "start": "node --no-warnings=ExperimentalWarning server.js",
+    "seed": "node --no-warnings=ExperimentalWarning scripts/seed.js --reset"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,11 @@
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './layout.css';
+@import './home.css';
+@import './courses.css';
+@import './course.css';
+@import './dashboard.css';
+@import './auth.css';
+@import './pricing.css';
+@import './admin.css';

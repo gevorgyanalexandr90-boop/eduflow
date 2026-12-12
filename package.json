@@ -1,0 +1,21 @@
+{
+  "name": "eduflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EduFlow — full-stack online learning platform (React + Express + SQLite)",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "postinstall": "npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently -n api,web,live -c magenta,cyan,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\" \"npm run live --prefix frontend\"",
+    "build:live": "npm run build:live --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "start": "npm run start --prefix backend",
+    "seed": "npm run seed --prefix backend",
+    "test:api": "node backend/scripts/smoke-test.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

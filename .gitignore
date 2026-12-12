@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+backend/data/*.db
+backend/data/*.db-*
+backend/data/.eduflow.db*
+frontend/live/
+.DS_Store
+portfolio/raw/
