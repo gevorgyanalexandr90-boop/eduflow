@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,8 +17,13 @@ if (fs.existsSync(envFile)) {
 const DEFAULT_DB = 'data/.eduflow.db';
 const OLD_DEFAULT_DB = 'data/eduflow.db';
 
+// On Vercel the app's files are read-only, so the demo database lives in /tmp. It is
+// rebuilt with the sample data whenever Vercel starts a fresh instance (demo mode).
+export const ON_VERCEL = Boolean(process.env.VERCEL);
+
 function resolveDbPath() {
   const wanted = process.env.DB_PATH;
+  if (!wanted && ON_VERCEL) return '/tmp/eduflow.db';
   if (wanted && wanted !== OLD_DEFAULT_DB) return path.resolve(BACKEND_ROOT, wanted);
   const target = path.resolve(BACKEND_ROOT, DEFAULT_DB);
   const old = path.resolve(BACKEND_ROOT, OLD_DEFAULT_DB);
@@ -34,7 +40,8 @@ const DEV_SECRET = 'eduflow-dev-secret-do-not-use-in-production';
 
 export const config = {
   port: Number(process.env.PORT) || 5050,
-  jwtSecret: process.env.JWT_SECRET || DEV_SECRET,
+  // Never use the public development secret on a hosted demo: fall back to a random one.
+  jwtSecret: process.env.JWT_SECRET || (ON_VERCEL ? crypto.randomBytes(32).toString('hex') : DEV_SECRET),
   jwtExpiresIn: Number(process.env.JWT_EXPIRES_IN) || 60 * 60 * 24 * 7,
   clientUrls: (process.env.CLIENT_URL || 'http://localhost:5173')
     .split(',')

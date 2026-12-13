@@ -2,6 +2,7 @@
   "name": "eduflow",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "EduFlow — full-stack online learning platform (React + Express + SQLite)",
   "engines": {
     "node": ">=22.13.0"

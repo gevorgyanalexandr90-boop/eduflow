@@ -71,6 +71,13 @@ The Live Server copy uses `#/` URLs (for example `…/frontend/live/index.html#/
 
 ---
 
+## Deploying to Vercel
+
+The repository is ready for [Vercel](https://vercel.com): import it at vercel.com/new and keep the defaults, since `vercel.json` already sets the build. The React app is served as static files from `frontend/dist`, and every `/api/*` request runs the Express API as one Vercel Function (`api/index.js` → `backend/app.js`).
+
+- **Demo mode:** Vercel Functions can only write to `/tmp`, so the hosted database lives there and is rebuilt with the sample data whenever Vercel starts a fresh instance. New accounts and progress are kept for a while but can reset. The demo logins always work.
+- **Environment variable:** set `JWT_SECRET` to a long random string in the Vercel project settings, so sign-ins stay valid across instances.
+
 ## Features
 
 **Public site**
@@ -106,8 +113,11 @@ The Live Server copy uses `#/` URLs (for example `…/frontend/live/index.html#/
 ```
 eduflow/
 ├── package.json              # root scripts (dev / build / seed / test)
+├── api/index.js              # Vercel Function entry (runs backend/app.js)
+├── vercel.json               # Vercel build and routing
 ├── backend/
-│   ├── server.js             # Express app: middleware, routes, static hosting, startup seeding
+│   ├── app.js                # Express app: middleware, routes, static hosting, startup seeding
+│   ├── server.js             # starts app.js on a local port
 │   ├── config/               # env loading, SQLite connection, subscription plans
 │   ├── models/               # schema + data-access layer (users, courses, enrollments, reviews, analytics…)
 │   ├── controllers/          # request handlers (auth, courses, learning, dashboard, admin…)

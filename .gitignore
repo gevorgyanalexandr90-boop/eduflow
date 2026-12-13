@@ -7,3 +7,4 @@ backend/data/.eduflow.db*
 frontend/live/
 .DS_Store
 portfolio/raw/
+push-to-github.bat
