@@ -37,4 +37,6 @@ React, Node.js, Express.js, REST API, Web Design
 
 ## Project URL
 
-Upwork's project URL is optional. If you put the code on GitHub, paste the repository link here so clients can read the code and the README.
+https://eduflow-swart.vercel.app
+
+This is the live demo on Vercel. Clients can sign in with the demo accounts shown on the sign-in page. If you make the GitHub repository public, you can also mention https://github.com/gevorgyanalexandr90-boop/eduflow in the description.

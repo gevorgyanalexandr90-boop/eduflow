@@ -2,6 +2,8 @@
 
 EduFlow is a full-stack learning platform: a course catalog with search and filters, enrollment and demo checkout, a video lesson player with progress tracking, a student dashboard with learning statistics, and an admin panel for managing courses, lessons, students and categories.
 
+**Live demo:** [eduflow-swart.vercel.app](https://eduflow-swart.vercel.app). Sign in as student `student@eduflow.dev` / `Student@2026` or admin `admin@eduflow.dev` / `Admin@2026` (demo data resets now and then).
+
 **Stack:** React 19 · React Router · Vite · Node.js · Express 5 · SQLite (Node's built-in `node:sqlite`) · REST API · JWT auth
 
 ![EduFlow on desktop and mobile](portfolio/images/01-cover.png)
